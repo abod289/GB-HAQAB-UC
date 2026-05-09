@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>متجر شدات بوبجي - الشحن الفوري</title>
+  <!-- Bootstrap 5 RTL + Icons + Custom Styles -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts (Cairo, Arabic-friendly) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(145deg, #101418 0%, #0b0e14 100%);
+      color: #eef2ff;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+    /* تخصيص السكرول */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e2434;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f5b042;
+      border-radius: 10px;
+    }
+    /* كروت وبطاقات */
+    .card-bg {
+      background: rgba(25, 32, 47, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 32px;
+      border: 1px solid rgba(255, 193, 69, 0.25);
+      transition: all 0.2s ease;
+    }
+    .card-bg:hover {
+      border-color: #f5b042;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+    .btn-glow {
+      background: linear-gradient(95deg, #f5b042, #ffcf6e);
+      border: none;
+      color: #1e1f2c;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: 60px;
+      transition: 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .btn-glow:hover {
+      transform: scale(1.02);
+      background: linear-gradient(95deg, #ffc857, #ffdc8a);
+      box-shadow: 0 8px 20px rgba(245,176,66,0.4);
+      color: #000;
+    }
+    .btn-outline-light-custom {
+      border: 1px solid #f5b042;
+      border-radius: 40px;
+      color: #f5b042;
+      background: transparent;
+      padding: 10px 18px;
+      font-weight: 600;
+    }
+    .btn-outline-light-custom:hover {
+      background: #f5b04220;
+      color: #ffd966;
+    }
+    .input-neumorph {
+      background: #0f1320;
+      border: 1px solid #2e3a55;
+      border-radius: 60px;
+      padding: 14px 24px;
+      color: #f0f3fa;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .input-neumorph:focus {
+      border-color: #f5b042;
+      box-shadow: 0 0 0 3px rgba(245,176,66,0.25);
+      background: #141a2b;
+      outline: none;
+    }
+    .package-card {
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .package-card.selected {
+      border: 2px solid #f5b042;
+      background: #1f2a3ebe;
+      box-shadow: 0 0 0 2px rgba(245,176,66,0.3);
+    }
+    .price-badge {
+      background: #00000066;
+      backdrop-filter: blur(4px);
+      border-radius: 40px;
+      font-weight: 700;
+    }
+    footer a {
+      text-decoration: none;
+      color: #f5b042;
+    }
+    .toast-custom {
+      background: #1e293bdd;
+      backdrop-filter: blur(12px);
+      color: white;
+      border-right: 6px solid #f5b042;
+    }
+    @media (max-width: 768px) {
+      .display-5 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط التنقل العلوي -->
+  <nav class="navbar navbar-expand-lg py-3" style="background: #0a0e17dd; backdrop-filter: blur(10px); border-bottom: 1px solid #f5b04230;">
+    <div class="container">
+      <a class="navbar-brand fw-bolder text-white" href="#">
+        <i class="bi bi-lightning-charge-fill text-warning"></i> 
+        <span class="text-warning">Shahin</span>Mart
+      </a>
+      <div class="ms-auto d-flex gap-2">
+        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill"><i class="bi bi-wallet2"></i> شحن فوري</span>
+        <span class="badge bg-dark text-warning border border-warning px-3 py-2 rounded-pill"><i class="bi bi-shield-check"></i> آمن 100%</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- منطقة رئيسية للسوق الإلكتروني -->
+  <main class="container py-5">
+    <div class="text-center mb-5">
+      <h1 class="display-5 fw-bold"><i class="bi bi-currency-dollar"></i> متجر شحن شدات بوبجي</h1>
+      <p class="lead text-light opacity-75">أسرع طريقة لشراء UC وعضوية Royal Pass | تسليم فوري عبر معرف اللاعب (ID)</p>
+      <div class="d-flex justify-content-center gap-3 mt-3">
+        <span class="badge bg-light text-dark rounded-pill px-3 py-2"><i class="bi bi-check2-circle text-success"></i> دفع آمن</span>
+        <span class="badge bg-light text-dark rounded-pill px-3 py-2"><i class="bi bi-clock-history"></i> تسليم خلال دقائق</span>
+        <span class="badge bg-light text-dark rounded-pill px-3 py-2"><i class="bi bi-headset"></i> دعم 24/7</span>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- العمود الأيمن: بطاقات الشحن (الشدات) -->
+      <div class="col-lg-7">
+        <div class="card-bg p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+            <h3 class="fw-bold"><i class="bi bi-gift-fill text-warning"></i> اختر الباقة المناسبة</h3>
+            <span class="text-warning small">جميع الأسعار شاملة الضريبة</span>
+          </div>
+          <div class="row g-3" id="packagesContainer">
+            <!-- سيتم عرض الباقات ديناميكيًا عبر JS -->
+          </div>
+          <!-- ملاحظات اضافية -->
+          <div class="alert alert-dark bg-dark border-warning mt-4 p-3 rounded-4">
+            <i class="bi bi-info-circle-fill text-warning"></i> يتم إرسال شدات UC مباشرة إلى حساب PUBG بعد تأكيد الطلب. الرجاء التأكد من المعرف (ID) بشكل صحيح.
+          </div>
+        </div>
+      </div>
+
+      <!-- العمود الأيسر: نموذج الطلب والمعرف -->
+      <div class="col-lg-5">
+        <div class="card-bg p-4">
+          <h3 class="fw-bold mb-3"><i class="bi bi-cart-plus-fill text-warning"></i> تفاصيل الطلب</h3>
+          <form id="orderForm">
+            <div class="mb-4">
+              <label class="form-label fw-semibold"><i class="bi bi-person-badge"></i> معرف اللاعب (ID)</label>
+              <input type="text" id="playerID" class="form-control input-neumorph" placeholder="مثال: 5123456789" maxlength="15" required>
+              <div class="form-text text-light-50" style="color: #b9c3e6;">أدخل الـ ID المكون من أرقام فقط</div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-semibold"><i class="bi bi-envelope"></i> البريد الإلكتروني (للفاتورة)</label>
+              <input type="email" id="email" class="form-control input-neumorph" placeholder="name@example.com" required>
+              <div class="form-text text-light-50">سيتم إرسال تأكيد الشحن إلى بريدك.</div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-semibold"><i class="bi bi-cpu"></i> الباقة المختارة</label>
+              <div id="selectedPackageDisplay" class="bg-dark p-3 rounded-4 text-center border border-warning">
+                <span id="packageNameDisplay">لم تختر أي باقة بعد</span>
+                <span id="packagePriceDisplay" class="fw-bold text-warning ms-2"></span>
+              </div>
+              <input type="hidden" id="selectedPackageId" value="">
+            </div>
+            <div class="mb-4">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="agreeTerms" style="background-color: #f5b042; border-color:#f5b042;">
+                <label class="form-check-label" for="agreeTerms">أوافق على <a href="#" class="text-warning" data-bs-toggle="modal" data-bs-target="#termsModal">شروط الخدمة</a> وسياسة الشحن الفوري</label>
+              </div>
+            </div>
+            <button type="submit" id="submitPurchaseBtn" class="btn btn-glow w-100 py-3 fw-bold">
+              <i class="bi bi-lightning-charge-fill"></i> شراء الآن & شحن فوري
+            </button>
+          </form>
+          <hr class="border-secondary my-4">
+          <div class="d-flex justify-content-around text-center">
+            <div><i class="bi bi-credit-card-2-front fs-4 text-warning"></i><br>فيزا/ماستر</div>
+            <div><i class="bi bi-cash-stack fs-4 text-warning"></i><br>STC Pay</div>
+            <div><i class="bi bi-apple fs-4 text-warning"></i><br>Apple Pay</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- عرض آخر العمليات / شهادات توثيقية -->
+    <div class="row mt-5 g-3 text-center">
+      <div class="col-md-4">
+        <div class="card-bg p-3">
+          <i class="bi bi-truck fs-2 text-warning"></i>
+          <h5 class="mt-2">تسليم فوري</h5>
+          <small>بعد إتمام الدفع سيتم إضافة الشحنات خلال 5 دقائق</small>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card-bg p-3">
+          <i class="bi bi-shield-lock fs-2 text-warning"></i>
+          <h5 class="mt-2">ضمان استرداد</h5>
+          <small>في حال عدم وصول الشحنات نسترد الأموال كاملة</small>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card-bg p-3">
+          <i class="bi bi-star-fill fs-2 text-warning"></i>
+          <h5 class="mt-2">أكثر من 10K+ عملية ناجحة</h5>
+          <small>بفضل ثقة عملائنا</small>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer بسيط -->
+  <footer class="text-center py-4 border-top border-secondary mt-4" style="border-color:#2a3348!important;">
+    <p class="mb-0 small">© 2025 ShahinMart - متجر شحن شدات بوبجي. جميع الحقوق محفوظة. <br> <i class="bi bi-globe"></i> تسليم فوري عبر API آمن</p>
+  </footer>
+
+  <!-- Modal للشروط -->
+  <div class="modal fade" id="termsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header border-warning">
+          <h5 class="modal-title">شروط الخدمة</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>1. يجب إدخال معرف اللاعب (ID) بشكل صحيح لضمان وصول الشحنة.</p>
+          <p>2. جميع عمليات الشراء نهائية ولا تسترد إلا في حال عدم وصول الشحنات خلال 24 ساعة.</p>
+          <p>3. متجرنا معتمد ويوفر شحن UC من بوبجي الرسمية.</p>
+          <p>4. سيتم إشعارك عبر البريد الإلكتروني بعد إتمام عملية الشحن.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-light-custom" data-bs-dismiss="modal">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast التنبيهات -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+    <div id="liveToast" class="toast toast-custom align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="4000">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage">
+          ✅ تمت العملية بنجاح
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // -------------------- بيانات الباقات (شحن شدات بوبجي) --------------------
+    const packagesData = [
+      { id: 1, name: "60 UC + عادي", amount: "60 UC", price: 12, bonus: "", icon: "bi-diamond-fill" },
+      { id: 2, name: "325 UC", amount: "325 UC", price: 55, bonus: " +5 مجاناً", icon: "bi-gem" },
+      { id: 3, name: "660 UC", amount: "660 UC", price: 105, bonus: " +20 UC إضافية", icon: "bi-star" },
+      { id: 4, name: "1800 UC", amount: "1800 UC", price: 275, bonus: " +90 UC هدية", icon: "bi-fire" },
+      { id: 5, name: "3850 UC (الأقوى)", amount: "3850 UC", price: 550, bonus: " +250 UC حصرية", icon: "bi-trophy" },
+      { id: 6, name: "Royal Pass + 300 UC", amount: "RP + 300 UC", price: 189, bonus: "تذكرة الترس", icon: "bi-crown" }
+    ];
+
+    let selectedPackage = null;  // تخزين الباقة المحددة
+
+    // دالة عرض الباقات
+    function renderPackages() {
+      const container = document.getElementById('packagesContainer');
+      container.innerHTML = '';
+      packagesData.forEach(pkg => {
+        const col = document.createElement('div');
+        col.className = 'col-md-6 col-lg-6';
+        const bonusHtml = pkg.bonus ? `<small class="text-warning-emphasis"><i class="bi bi-plus-circle"></i> ${pkg.bonus}</small><br>` : '';
+        col.innerHTML = `
+          <div class="package-card card-bg p-3 rounded-4 h-100 d-flex flex-column" data-id="${pkg.id}">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <i class="bi ${pkg.icon} fs-2 text-warning"></i>
+                <h5 class="mt-2 fw-bold">${pkg.name}</h5>
+                <span class="badge bg-dark text-warning rounded-pill px-3">${pkg.amount}</span>
+              </div>
+              <div class="price-badge px-3 py-1 rounded-pill bg-dark">
+                <span class="fw-bold text-warning">$${pkg.price}</span> 
+              </div>
+            </div>
+            <div class="mt-2">${bonusHtml}</div>
+            <div class="mt-auto pt-3">
+              <button class="btn btn-outline-light-custom w-100 select-package-btn" data-id="${pkg.id}">اختر الباقة</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(col);
+      });
+
+      // إضافة مستمعين للأزرار بعد الإدراج
+      document.querySelectorAll('.select-package-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pkgId = parseInt(btn.getAttribute('data-id'));
+          selectPackageById(pkgId);
+        });
+      });
+
+      // بالإضافة إلى إمكانية النقر على الكارد نفسه لكامل التحديد
+      document.querySelectorAll('.package-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          // منع التضارب إن كان الزر داخله
+          if(e.target.classList.contains('select-package-btn')) return;
+          const idAttr = card.getAttribute('data-id');
+          if(idAttr) selectPackageById(parseInt(idAttr));
+        });
+      });
+    }
+
+    // دالة لتحديد الباقة ورفع الواجهة
+    function selectPackageById(pkgId) {
+      const pkg = packagesData.find(p => p.id === pkgId);
+      if(pkg) {
+        selectedPackage = pkg;
+        // تحديث العرض في نموذج "الباقة المختارة"
+        document.getElementById('packageNameDisplay').innerHTML = `<i class="bi bi-check-circle-fill text-warning"></i> ${pkg.name} (${pkg.amount}) ${pkg.bonus || ''}`;
+        document.getElementById('packagePriceDisplay').innerHTML = `<strong>$${pkg.price}</strong>`;
+        document.getElementById('selectedPackageId').value = pkg.id;
+        // إزالة التحديد من جميع الباقات ثم إضافة كلاس المحدد للكارد
+        document.querySelectorAll('.package-card').forEach(card => {
+          card.classList.remove('selected');
+          const cardId = card.getAttribute('data-id');
+          if(cardId && parseInt(cardId) === pkgId) {
+            card.classList.add('selected');
+          }
+        });
+        showToastMessage(`تم اختيار الباقة: ${pkg.name} - السعر $${pkg.price}`, 'success');
+      }
+    }
+
+    // دالة عرض توست مخصصة
+    function showToastMessage(message, type = 'info') {
+      const toastEl = document.getElementById('liveToast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.innerHTML = `<i class="bi bi-${type === 'success' ? 'check-circle-fill' : 'exclamation-triangle-fill'} me-2"></i> ${message}`;
+      const toast = new bootstrap.Toast(toastEl, { delay: 4000 });
+      toast.show();
+    }
+
+    // محاكاة عملية الشراء والشحن (شحن شدات بوبجي بدون أخطاء)
+    function processPurchase(playerID, email, packageObj) {
+      return new Promise((resolve, reject) => {
+        // تحقق صحة المعرف (ID أرقام فقط وليس فارغ)
+        if(!playerID || !/^\d{5,15}$/.test(playerID.trim())) {
+          reject('معرف اللاعب غير صالح. يجب أن يكون أرقام فقط (5-15 رقم)');
+          return;
+        }
+        if(!email || !/^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/.test(email.trim())) {
+          reject('البريد الإلكتروني غير صالح');
+          return;
+        }
+        if(!packageObj) {
+          reject('الرجاء اختيار باقة شحن أولاً');
+          return;
+        }
+        // محاكاة طلب API للشحن الفوري
+        // هنا نعتبر أن الشحن تم بنجاح (نتجنب أخطاء الشبكة بمحاكاة)
+        setTimeout(() => {
+          // نجاح العملية
+          resolve({
+            success: true,
+            transactionId: 'TRX-' + Math.floor(Math.random() * 1000000000),
+            playerID: playerID.trim(),
+            package: packageObj.name,
+            amount: packageObj.amount,
+            price: packageObj.price,
+            deliveredAt: new Date().toLocaleString('ar-EG')
+          });
+        }, 800);
+      });
+    }
+
+    // التعامل مع حدث الإرسال
+    const form = document.getElementById('orderForm');
+    const submitBtn = document.getElementById('submitPurchaseBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const playerID = document.getElementById('playerID').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const agree = document.getElementById('agreeTerms').checked;
+      
+      if(!selectedPackage) {
+        showToastMessage('⚠️ يرجى اختيار باقة شحن أولاً', 'error');
+        return;
+      }
+      if(!agree) {
+        showToastMessage('❌ يجب الموافقة على شروط الخدمة لإتمام الشراء', 'error');
+        return;
+      }
+      if(playerID === "") {
+        showToastMessage('📛 أدخل معرف اللاعب (ID) بشكل صحيح', 'error');
+        return;
+      }
+      if(email === "") {
+        showToastMessage('📧 أدخل البريد الإلكتروني لتأكيد الفاتورة', 'error');
+        return;
+      }
+
+      // تغيير نص الزر وتعطيله لمنع التكرار
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span> جاري معالجة الشحن الفوري...';
+
+      try {
+        const result = await processPurchase(playerID, email, selectedPackage);
+        // في حال النجاح: عرض رسالة تأكيد الشحن + محاكاة اكتمال العملية
+        showToastMessage(`✅ تم شراء ${result.package} بنجاح! تم إرسال ${result.amount} إلى حساب ${result.playerID}. رقم العملية: ${result.transactionId}`, 'success');
+        
+        // عرض تفاصيل في تنبيه منبثق (أيضاً إعادة تعيين الحقول بشكل جزئي وليس كامل بالضرورة حسب الطلب)
+        alert(`🎉 عملية شراء ناجحة 🎉\nالباقة: ${result.package}\nالكمية: ${result.amount}\nالمبلغ: $${result.price}\nمعرف اللاعب: ${result.playerID}\nالبريد: ${email}\nرقم المعاملة: ${result.transactionId}\nالتاريخ: ${result.deliveredAt}\n\nشكراً لشرائك من متجر شدات بوبجي!`);
+        
+        // بعد النجاح نقوم بإعادة تعيين النموذج غير الملزم (نحافظ على اختيار الباقة لكن ننظف المعرف والبريد ربما باختيار المستخدم)
+        document.getElementById('playerID').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('agreeTerms').checked = false;
+        // لكن نبقى الباقة محددة إذا أراد شراء مرة أخرى، يمكن مسح التحديد إذا أردنا ولكن من الأفضل إبقاء الباقة لسهولة المستخدم.
+        // إذا أردنا اعادة تعيين الباقة الاختيارية يمكن تفعيل السطر التالي (اختيارياً) ولكني سأترك التجربة مريحة
+        // (غير مطلوبة). سأبقي الحقل المحدد كما هو لتكرار سريع.
+        
+        // لا نغير الباقة المختارة لأن المستخدم قد يرغب بشراء أخرى (لكن نُبقي التحديد مرئياً)
+        // ولكن من الجيد إعادة تعيين رسالة المستخدم ليختار جديداً إذا شاء, لكن حسب متطلبات "بدون اخطاء" لا نلغي تحديد الباقة.
+      } catch (err) {
+        showToastMessage(`⛔ فشل العملية: ${err}`, 'error');
+        console.error(err);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      }
+    });
+
+    // وظيفة إضافية: عند تحميل الصفحة حدد أول باقة تلقائياً (اختياري لتسهيل التجربة)
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPackages();
+      // تحديد أول باقة بشكل افتراضي للسهولة (ولكن ليس إجبارياً) لتجنب رسالة "لم تختر باقة"
+      if(packagesData.length > 0 && !selectedPackage) {
+        selectPackageById(packagesData[0].id);
+      }
+      // معالجة أي أخطاء خفية: ضمان عمل التحديد فى حالة النقر من الكارد
+    });
+  </script>
+</body>
+</html>
